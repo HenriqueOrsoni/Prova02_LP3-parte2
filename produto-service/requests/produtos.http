@@ -1,0 +1,58 @@
+### Listar produtos
+GET http://localhost:8082/produtos
+
+### Buscar produto por codigo
+GET http://localhost:8082/produtos/1
+
+### Cadastrar produto
+POST http://localhost:8082/produtos
+Content-Type: application/json
+
+{
+  "a03_nome": "Mouse Gamer",
+  "a03_valor_unitario": 85.90,
+  "a03_quantidade_estoque": 20
+}
+
+### Atualizar produto
+PUT http://localhost:8082/produtos/1
+Content-Type: application/json
+
+{
+  "a03_nome": "Teclado Mecanico",
+  "a03_valor_unitario": 180.00,
+  "a03_quantidade_estoque": 15
+}
+
+### Excluir produto
+DELETE http://localhost:8082/produtos/1
+
+### Teste de Erro - Produto sem nome
+POST http://localhost:8082/produtos
+Content-Type: application/json
+
+{
+  "a03_nome": "",
+  "a03_valor_unitario": 50.00,
+  "a03_quantidade_estoque": 10
+}
+
+### Teste de Erro - Produto com valor zerado
+POST http://localhost:8082/produtos
+Content-Type: application/json
+
+{
+  "a03_nome": "Cabo HDMI",
+  "a03_valor_unitario": 0,
+  "a03_quantidade_estoque": 10
+}
+
+### Teste de Erro - Produto com estoque negativo
+POST http://localhost:8082/produtos
+Content-Type: application/json
+
+{
+  "a03_nome": "Monitor",
+  "a03_valor_unitario": 900.00,
+  "a03_quantidade_estoque": -5
+}
